@@ -1,5 +1,10 @@
 [
  {
+  "id": "cat-care",
+  "title": "Caring for a cat",
+  "text": "# Caring for a cat\nCats need fresh water every day, a clean litter box and regular play. Brush long-haired cats a few times a week and take them to a vet once a year."
+ },
+ {
   "id": "github-pages",
   "title": "GitHub Pages",
   "text": "# GitHub Pages\nGitHub Pages hosts static files for free from a repository. It answers GET requests only, so it cannot run a server or accept POST requests. Public repositories on the free plan can publish a Pages site."
@@ -13,6 +18,16 @@
   "id": "prebuilt-vectors",
   "title": "Prebuilt vectors",
   "text": "# Prebuilt vectors\nA prebuilt vector index is computed once at build time and committed as a file. At search time only the question is turned into a vector and compared with the stored ones by cosine similarity. No database or embedding server is needed to read the index."
+ },
+ {
+  "id": "rainy-season",
+  "title": "Rainy season in Thailand",
+  "text": "# Rainy season in Thailand\nThe rainy season in Thailand usually runs from May to October. Afternoon storms are common, roads can flood, and an umbrella is worth carrying every day."
+ },
+ {
+  "id": "rice-cooking",
+  "title": "Cooking jasmine rice",
+  "text": "# Cooking jasmine rice\nRinse the rice two or three times until the water runs almost clear. Use about one and a quarter cups of water per cup of rice, simmer covered for fifteen minutes, then rest it for ten."
  },
  {
   "id": "static-mcp",

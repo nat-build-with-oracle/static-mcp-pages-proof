@@ -1,0 +1,8 @@
+{
+  "name": "static-mcp-pages-proof",
+  "version": "0.2.0",
+  "type": "module",
+  "private": true,
+  "scripts": { "build": "node build.mjs", "test": "node test.mjs" },
+  "dependencies": { "@huggingface/transformers": "^3.7.0" }
+}

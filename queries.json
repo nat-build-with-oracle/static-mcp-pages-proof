@@ -1,0 +1,10 @@
+[
+ {"q": "Where can I put a website for free with no backend?", "want": "github-pages"},
+ {"q": "ค้นหาโดยไม่ต้องมีฐานข้อมูล ใช้ไฟล์ที่คำนวณไว้แล้ว", "want": "prebuilt-vectors"},
+ {"q": "How much water do I need for steamed grains?", "want": "rice-cooking"},
+ {"q": "สัตว์เลี้ยงต้องไปหาหมอบ่อยแค่ไหน", "want": "cat-care"},
+ {"q": "When are thunderstorms common in Bangkok?", "want": "rainy-season"},
+ {"q": "What protocol lets an assistant use external tools?", "want": "what-is-mcp"},
+ {"q": "ข้อเสียและข้อจำกัดของระบบนี้คืออะไร", "want": "limits"},
+ {"q": "a tool server that reads its data from a free static host", "want": "static-mcp"}
+]
