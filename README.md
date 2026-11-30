@@ -81,6 +81,9 @@ node proof/compare.mjs        # old trigram vs semantic
 - MCP test (`node test.mjs`): initialize, tools/list, list_docs, search_docs (incl. a Thai paraphrase with no shared words -> `cat-care`), get_doc, error path: ALL PASS.
 - v0.1 (trigram) was also called by Claude Code (`claude -p --mcp-config`) and the MCP Inspector CLI.
 
+## Changes after v0.5
+- `souls/docs/content/limits.md` said the vectors were trigrams (true in v0.1, stale since v0.2). Rewritten for e5-small; with it, `proof/compare.mjs` went from semantic 6/8 to 7/8 (the Thai "limits" question now finds `limits`). Caught by the book's claims review.
+
 ## Limits
 - e5-small is small: 6/8 on this set. A bigger model (e5-large, EmbeddingGemma) means a bigger download for public users.
 - 8 docs. At thousands of docs `vectors.json` gets big; store int8 or split it.

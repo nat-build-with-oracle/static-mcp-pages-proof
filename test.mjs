@@ -17,7 +17,7 @@ const top = r => r.content[0].text.split('\n')[0];
 
 for (const [soul, expect] of [
   [BASE + 'manifest.json', { name: 'static-docs', tools: ['list_docs', 'search_docs', 'get_doc'], count: 8,
-    ask: [['สัตว์เลี้ยงต้องไปหาหมอบ่อยแค่ไหน', 'cat-care'], ['Where can I put a website for free with no backend?', 'github-pages']], read: ['limits', /hashed character trigrams/] }],
+    ask: [['สัตว์เลี้ยงต้องไปหาหมอบ่อยแค่ไหน', 'cat-care'], ['Where can I put a website for free with no backend?', 'github-pages']], read: ['limits', /multilingual-e5-small/] }],
   [BASE + 'thai-food/manifest.json', { name: 'thai-food', tools: ['food_list', 'food_search', 'food_get'], count: 6,
     ask: [['something sweet with mango for hot weather', 'mango-sticky-rice'], ['อยากกินอะไรเปรี้ยว ๆ เผ็ด ๆ มีกุ้ง', 'tom-yum'], ['a quick one-plate meal with a fried egg', 'pad-krapow']], read: ['som-tum', /มะละกอ/] }],
 ]) {
