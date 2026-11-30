@@ -122,6 +122,9 @@ npx @modelcontextprotocol/inspector --cli node mcp.mjs --host --method skills/li
 ```
 Inspector 2.13 connects the legacy way (`initialize`), so the legacy `initialize` reply also lists `extensions["io.modelcontextprotocol/skills"]`, and `skills/*` results always carry `resultType`, `ttlMs`, `cacheScope`. Output: `Verified 3 skills and 3 files: no conformance errors` (exit 0).
 
+## Skills proven in an interactive Claude Code session (2026-11-30, v2.1.332)
+A fresh interactive session with only `souls` (`mcp-sdk.mjs`): `/skills` listed `souls:soul-host`, `souls:static-docs`, `souls:thai-food` (each "mcp", about 50-60 tokens; "Skills from MCP servers are in beta"). Then `/souls:thai-food อยากกินอะไรเปรี้ยว ๆ เผ็ด ๆ มีกุ้ง` made the model follow the skill: `soul_load thai-food`, `food_search` (0.889 tom-yum), `food_get tom-yum`, and answer from the note only (it said the note has no quantities, per the skill's "do not invent steps"). `claude -p` does not load MCP skills; use an interactive session.
+
 ## Changes after v0.5
 - `souls/docs/content/limits.md` said the vectors were trigrams (true in v0.1, stale since v0.2). Rewritten for e5-small; with it, `proof/compare.mjs` went from semantic 6/8 to 7/8 (the Thai "limits" question now finds `limits`). Caught by the book's claims review.
 
