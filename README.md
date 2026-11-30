@@ -84,6 +84,8 @@ node proof/compare.mjs        # old trigram vs semantic
 ## Changes after v0.5
 - `souls/docs/content/limits.md` said the vectors were trigrams (true in v0.1, stale since v0.2). Rewritten for e5-small; with it, `proof/compare.mjs` went from semantic 6/8 to 7/8 (the Thai "limits" question now finds `limits`). Caught by the book's claims review.
 
+- `SKILL.md` 404'd on Pages after the v0.5 publish: GitHub Pages runs Jekyll by default and turns every `.md` into `.html`. `catalog.mjs` now writes `docs/.nojekyll`.
+
 ## Limits
 - e5-small is small: 6/8 on this set. A bigger model (e5-large, EmbeddingGemma) means a bigger download for public users.
 - 8 docs. At thousands of docs `vectors.json` gets big; store int8 or split it.
