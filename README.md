@@ -125,6 +125,15 @@ Inspector 2.13 connects the legacy way (`initialize`), so the legacy `initialize
 ## Skills proven in an interactive Claude Code session (2026-11-30, v2.1.332)
 A fresh interactive session with only `souls` (`mcp-sdk.mjs`): `/skills` listed `souls:soul-host`, `souls:static-docs`, `souls:thai-food` (each "mcp", about 50-60 tokens; "Skills from MCP servers are in beta"). Then `/souls:thai-food อยากกินอะไรเปรี้ยว ๆ เผ็ด ๆ มีกุ้ง` made the model follow the skill: `soul_load thai-food`, `food_search` (0.889 tom-yum), `food_get tom-yum`, and answer from the note only (it said the note has no quantities, per the skill's "do not invent steps"). `claude -p` does not load MCP skills; use an interactive session.
 
+## Proof from claude.ai and Codex web (2026-11-30)
+| Where | What was done | Result |
+|---|---|---|
+| claude.ai (Sonnet 5.5, incognito chat) | asked to fetch `llms.txt`, `.well-known/agent-skills/index.json`, `thai-food/llms.txt` | "Read 3 pages": all fetched over GET; it reported the 3 skills with the same sha256 digests as ours and picked ต้มยำกุ้ง for the Thai question (it said it did not recompute the hashes itself) |
+| claude.ai Settings > Add custom connector | entered the Pages URL as the MCP server URL | "Connecting to the server: **405**", then "Couldn't check the server". Cancelled, nothing saved |
+| Codex web (ChatGPT cloud environment) | ran `curl` + `sha256sum` in its sandbox | `llms.txt` 200; all 3 skill files matched their digests; **POST final = 405, GET final = 200** (the first line `HTTP/1.1 200 OK` of `curl -i \| head -1` was the sandbox proxy, not our host) |
+
+So the GET-only layer works from both products, and neither can use Pages as a remote MCP server (the connector check needs a POST endpoint). Screenshots are not committed: they show the account's private connector list.
+
 ## Changes after v0.5
 - `souls/docs/content/limits.md` said the vectors were trigrams (true in v0.1, stale since v0.2). Rewritten for e5-small; with it, `proof/compare.mjs` went from semantic 6/8 to 7/8 (the Thai "limits" question now finds `limits`). Caught by the book's claims review.
 
