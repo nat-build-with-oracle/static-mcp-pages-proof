@@ -1,10 +1,10 @@
 {
   "name": "static-mcp-pages-proof",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "node build.mjs souls/docs docs && node build.mjs souls/thai-food docs/thai-food",
+    "build": "node build.mjs souls/docs docs && node build.mjs souls/thai-food docs/thai-food && node catalog.mjs docs",
     "test": "node test.mjs"
   },
   "dependencies": {

@@ -21,11 +21,26 @@ Two interfaces, swapped at run time:
 
 `openSource()` picks the Source from the address (`https://` or a path). `pickEmbedder(model)` picks the first engine that can run the soul's model (`STATIC_MCP_ENGINE=ane|cpu` forces one). `core/server.mjs` only talks to the two interfaces.
 
+## Higher-order: load souls while running
+One MCP entry, any number of souls, loaded and unloaded at run time:
+```
+claude mcp add souls -- node /path/to/mcp.mjs --host            # catalog: souls.json on Pages
+```
+| Host tool | What it does |
+|---|---|
+| `soul_catalog` | lists the souls in `souls.json` |
+| `soul_load {soul}` | catalog name, manifest URL or path; its tools appear and the server sends `notifications/tools/list_changed` |
+| `soul_unload {soul}` | its tools disappear, `list_changed` again |
+| `soul_loaded` | what is worn now |
+
+The host declares `capabilities.tools.listChanged: true`. `node mcp.mjs --host <catalog> thai-food` preloads souls at start. `core/soul.mjs` turns a Source into tools; `core/server.mjs` serves a live tool table; `core/host.mjs` is the higher-order part.
+
 ## Make a new soul
 ```
 souls/<name>/soul.json        {"name", "title", "instructions", "embed": {"model"}, "tools": {"prefix"}}
 souls/<name>/content/*.md     one file per item; first line "# Title"
 node build.mjs souls/<name> docs/<name>     # writes manifest.json, docs.json, vectors.json
+node catalog.mjs docs                       # adds it to souls.json
 git push                                     # Pages serves it; done
 ```
 Tool names default to `<prefix>_list / _search / _get`. Override per tool with `"tools": {"search": {"name", "description"}}` (the `docs` soul does this).
@@ -35,6 +50,7 @@ Tool names default to `<prefix>_list / _search / _get`. Override per tool with `
 npm install
 npm run build                 # both souls
 node test.mjs                 # real JSON-RPC, both souls, live Pages
+node test-host.mjs            # host: load, use, unload souls while running
 ./demo.sh                     # Inspector CLI walkthrough
 node proof/parity.mjs         # ANE vs CPU on the same text
 node proof/compare.mjs        # old trigram vs semantic

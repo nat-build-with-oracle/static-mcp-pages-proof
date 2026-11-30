@@ -1,11 +1,27 @@
 #!/usr/bin/env node
-// Generic static MCP. One body, any soul:
-//   node mcp.mjs [manifest URL or path]        (or STATIC_MCP_SOUL=...)
-// Default soul: the docs of this repo on GitHub Pages.
+// Generic static MCP.
+//   node mcp.mjs <manifest URL or path>      one soul, fixed (tools known at start)
+//   node mcp.mjs --host [catalog URL] [souls to preload...]
+//                                            higher-order: load / unload souls while running
 console.log = console.error;                   // stdout is reserved for JSON-RPC
 const { openSource } = await import('./core/sources.mjs');
-const { serve } = await import('./core/server.mjs');
-const soul = process.argv[2] ?? process.env.STATIC_MCP_SOUL
-  ?? (process.env.STATIC_MCP_BASE ? new URL('manifest.json', process.env.STATIC_MCP_BASE.replace(/\/?$/, '/')).href : null)
-  ?? 'https://nat-build-with-oracle.github.io/static-mcp-pages-proof/manifest.json';
-await serve(openSource(soul));
+const { soulTools } = await import('./core/soul.mjs');
+const { serveStdio } = await import('./core/server.mjs');
+const { makeHost } = await import('./core/host.mjs');
+const PAGES = 'https://nat-build-with-oracle.github.io/static-mcp-pages-proof/';
+const args = process.argv.slice(2);
+
+if (args[0] === '--host') {
+  const catalogUrl = args[1] && !/^--/.test(args[1]) && /souls\.json$/.test(args[1]) ? args[1] : PAGES + 'souls.json';
+  const preload = args.slice(1).filter(a => a !== catalogUrl);
+  const host = makeHost({ catalogUrl, preload });
+  await host.preload();
+  const { notify } = serveStdio({ info: { name: 'soul-host', version: '0.4.0' }, instructions: host.instructions, table: host.table });
+  host.setNotify(notify);
+} else {
+  const soul = args[0] ?? process.env.STATIC_MCP_SOUL
+    ?? (process.env.STATIC_MCP_BASE ? new URL('manifest.json', process.env.STATIC_MCP_BASE.replace(/\/?$/, '/')).href : PAGES + 'manifest.json');
+  const s = await soulTools(openSource(soul));
+  serveStdio({ info: { name: s.name, version: s.version ?? '0.4.0' }, instructions: () => s.instructions,
+    table: { tools: () => s.tools, handler: n => s.handlers[n] } });
+}

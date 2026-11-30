@@ -1,0 +1,16 @@
+{
+ "souls": [
+  {
+   "name": "static-docs",
+   "title": "the static MCP docs",
+   "count": 8,
+   "manifest": "manifest.json"
+  },
+  {
+   "name": "thai-food",
+   "title": "Thai home cooking notes",
+   "count": 6,
+   "manifest": "thai-food/manifest.json"
+  }
+ ]
+}
