@@ -15,3 +15,9 @@ node test.mjs   # runs the real protocol against the live site
 
 ## Limits
 Vectors are hashed character trigrams: they match spelling, not meaning. Swap `embed()` in `lib.mjs` for a real model for semantic search.
+
+## Proof (2026-11-30)
+- Live site: https://nat-build-with-oracle.github.io/static-mcp-pages-proof/ (HTTP 200, public, no key).
+- `node test.mjs` against the live Pages URL: initialize, tools/list, list_docs (5), search_docs, get_doc, error path: ALL PASS.
+- Independent client: `npx @modelcontextprotocol/inspector --cli node mcp.mjs --method tools/list` listed the 3 tools; `tools/call search_docs` returned ranked hits.
+- Not tested: a Claude Code session calling it (the nested `claude -p` was not logged in).
