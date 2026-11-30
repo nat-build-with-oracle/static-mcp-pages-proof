@@ -62,8 +62,9 @@ export function serveStdio(h, { input = process.stdin, output = process.stdout }
     if (modern && !SUPPORTED.includes(version))
       return send({ id: r.id, error: { code: -32022, message: 'Unsupported protocol version', data: { supported: SUPPORTED, requested: version } } });
     const caps = modern ? (meta[K.caps] ?? {}) : (legacy?.caps ?? {});
-    const ok = (result, cache) => send({ id: r.id, result: modern
-      ? { resultType: 'complete', ...result, ...(cache && { ttlMs: cache, cacheScope: 'private' }), _meta: { ...result._meta, [K.server]: h.info } }
+    const shaped = modern || /^(skills|resources)\//.test(r.method);   // skills results are defined by the 2026 extension spec: always shape them that way
+    const ok = (result, cache) => send({ id: r.id, result: shaped
+      ? { resultType: 'complete', ...result, ...(cache && { ttlMs: cache, cacheScope: 'private' }), ...(modern && { _meta: { ...result._meta, [K.server]: h.info } }) }
       : result });
     const fail = (code, message, data) => send({ id: r.id, error: { code, message, ...(data && { data }) } });
 
@@ -71,7 +72,7 @@ export function serveStdio(h, { input = process.stdin, output = process.stdout }
       case 'initialize': {
         legacy = { caps: r.params?.capabilities ?? {} };
         const v = LEGACY.includes(r.params?.protocolVersion) ? r.params.protocolVersion : LEGACY[0];
-        return send({ id: r.id, result: { protocolVersion: v, capabilities: { tools: { listChanged: true }, ...(h.skills && { resources: {} }) },
+        return send({ id: r.id, result: { protocolVersion: v, capabilities: { tools: { listChanged: true }, ...(h.skills && { resources: {}, extensions: { [K.skills]: {} } }) },
           serverInfo: h.info, ...(h.instructions() && { instructions: h.instructions() }) } });
       }
       case 'server/discover':
