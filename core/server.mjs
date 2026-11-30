@@ -64,7 +64,7 @@ export function serveStdio(h, { input = process.stdin, output = process.stdout }
     const caps = modern ? (meta[K.caps] ?? {}) : (legacy?.caps ?? {});
     const shaped = modern || /^(skills|resources)\//.test(r.method);   // skills results are defined by the 2026 extension spec: always shape them that way
     const ok = (result, cache) => send({ id: r.id, result: shaped
-      ? { resultType: 'complete', ...result, ...(cache && { ttlMs: cache, cacheScope: 'private' }), ...(modern && { _meta: { ...result._meta, [K.server]: h.info } }) }
+      ? { resultType: 'complete', ...result, ...(cache !== undefined && { ttlMs: cache, cacheScope: 'private' }), ...(modern && { _meta: { ...result._meta, [K.server]: h.info } }) }
       : result });
     const fail = (code, message, data) => send({ id: r.id, error: { code, message, ...(data && { data }) } });
 

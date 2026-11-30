@@ -49,7 +49,8 @@ console.log('catalog:', CAT);
   assert.equal(r.result.resultType, 'complete'); await until(() => s.notes.some(n => n.method === 'notifications/tools/list_changed'));
   const ch = s.notes.find(n => n.method === 'notifications/tools/list_changed');
   assert.equal(ch.params._meta['io.modelcontextprotocol/subscriptionId'], subId); ok('soul_load -> notifications/tools/list_changed on the subscription stream (tagged)');
-  const tl = await s.rpc('tools/list'); assert.ok(tl.result.tools.some(t => t.name === 'food_search')); assert.equal(tl.result.resultType, 'complete'); ok(`tools/list now ${tl.result.tools.length} tools incl. food_search`);
+  const tl = await s.rpc('tools/list'); assert.ok(tl.result.tools.some(t => t.name === 'food_search')); assert.equal(tl.result.resultType, 'complete');
+  assert.equal(typeof tl.result.ttlMs, 'number'); assert.ok(['public', 'private'].includes(tl.result.cacheScope));   // required on tools/list by 2026-07-28 (was dropped when ttlMs was 0) ok(`tools/list now ${tl.result.tools.length} tools incl. food_search`);
   s.kill(); }
 
 // 3. Skills over MCP
