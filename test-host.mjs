@@ -14,15 +14,15 @@ console.log('catalog:', CAT);
 
 let r = await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '0' } });
 assert.equal(r.result.capabilities.tools.listChanged, true); console.log('PASS initialize: soul-host, tools.listChanged = true');
-assert.deepEqual(await names(), ['soul_catalog', 'soul_load', 'soul_unload', 'soul_loaded']); console.log('PASS start: 4 host tools, no soul worn');
+assert.deepEqual(await names(), ['soul_catalog', 'soul_load', 'soul_unload', 'soul_loaded', 'soul_verify']); console.log('PASS start: 5 host tools, no soul worn');
 console.log((await call('soul_catalog')).content[0].text.replace(/^/gm, '   '));
 
 console.log((await call('soul_load', { soul: 'thai-food' })).content[0].text.replace(/^/gm, '   '));
-assert.equal(changed, 1); let n = await names(); assert.deepEqual(n.slice(4), ['food_list', 'food_search', 'food_get']);
+assert.equal(changed, 1); let n = await names(); assert.deepEqual(n.slice(5), ['food_list', 'food_search', 'food_get']);
 console.log(`PASS soul_load thai-food -> list_changed sent, tools now ${n.length}`);
 const s = (await call('food_search', { query: 'อยากกินอะไรเปรี้ยว ๆ เผ็ด ๆ มีกุ้ง', k: 1 })).content[0].text; assert.match(s, /tom-yum/); console.log('PASS food_search ->', s.split('\n')[0]);
 
-await call('soul_load', { soul: 'static-docs' }); assert.equal(changed, 2); n = await names(); assert.equal(n.length, 10);
+await call('soul_load', { soul: 'static-docs' }); assert.equal(changed, 2); n = await names(); assert.equal(n.length, 11);
 console.log(`PASS soul_load static-docs -> two souls worn at once, tools now ${n.length}`);
 assert.match((await call('search_docs', { query: 'prebuilt vectors', k: 1 })).content[0].text, /prebuilt-vectors/); console.log('PASS search_docs works next to food_search');
 

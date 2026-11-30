@@ -35,6 +35,19 @@ claude mcp add souls -- node /path/to/mcp.mjs --host            # catalog: souls
 
 The host declares `capabilities.tools.listChanged: true`. `node mcp.mjs --host <catalog> thai-food` preloads souls at start. `core/soul.mjs` turns a Source into tools; `core/server.mjs` serves a live tool table; `core/host.mjs` is the higher-order part.
 
+## v0.5: the 2026-07-28 spec (skills, tasks, elicitation)
+The server is **dual-era**: an old client that sends `initialize` gets 2025-11-25 behaviour; a client that sends per-request `_meta` (`io.modelcontextprotocol/protocolVersion: 2026-07-28`) gets the stateless protocol.
+
+| Feature | How it works here |
+|---|---|
+| `server/discover` | versions, capabilities, `extensions` (skills + tasks), `resultType`, `ttlMs`, `cacheScope`; unknown version -> `-32022` |
+| `subscriptions/listen` | `toolsListChanged` opt-in; `notifications/tools/list_changed` carries the subscription id (the modern way `soul_load` tells the client) |
+| **Skills** (`io.modelcontextprotocol/skills`, SEP-2640) | `skills/list`, `skills/get`, `resources/read skill://<name>/SKILL.md`, sha256 digest + size per file. Skills: `soul-host` (built in) + every catalog soul's `SKILL.md`, published next to its data |
+| **Tasks** (`io.modelcontextprotocol/tasks`) | `soul_verify` re-embeds a soul and compares it with the published vectors. Client declared tasks -> `resultType: "task"`, then `tasks/get` (result inline), `tasks/cancel`. Never a task to a client that did not ask |
+| **Elicitation** (multi round-trip) | `soul_load` of a URL outside the catalog returns `input_required` with an `elicitation/create` form and an HMAC-signed `requestState`; the retry with `accept` loads it, `decline`/`cancel` does not |
+
+Proof (2026-11-30, Claude Code 2.1.332): `node test-modern.mjs` 19 checks ALL PASS. A trace of what Claude Code sent (`STATIC_MCP_TRACE=<file>`): `server/discover` -> `subscriptions/listen` -> `tools/list`; after `soul_load` it re-listed tools by itself; the unlisted `soul_load` came twice (MRTR: `-p` has no dialog, so it retried with `cancel`); in a stream-json `-p` run with `CLAUDE_AUTO_BACKGROUND_TASKS=1`, `soul_verify` became a server task, Claude Code polled `tasks/get` twice and reported `min cosine 0.9943 -> OK` (CPU re-embed vs ANE-built index).
+
 ## Make a new soul
 Shortcut in this repo: `/new-soul <name>` (`.claude/skills/new-soul`). By hand:
 ```
@@ -52,6 +65,7 @@ npm install
 npm run build                 # both souls
 node test.mjs                 # real JSON-RPC, both souls, live Pages
 node test-host.mjs            # host: load, use, unload souls while running
+node test-modern.mjs          # 2026-07-28: discover, subscriptions, skills, tasks, elicitation
 ./demo.sh                     # Inspector CLI walkthrough
 node proof/parity.mjs         # ANE vs CPU on the same text
 node proof/compare.mjs        # old trigram vs semantic
