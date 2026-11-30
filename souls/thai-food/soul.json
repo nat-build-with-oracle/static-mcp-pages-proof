@@ -1,0 +1,4 @@
+{ "name": "thai-food", "title": "Thai home cooking notes",
+  "instructions": "Short Thai notes on home dishes. Ask in Thai or English. Search first, then food_get for the full note.",
+  "embed": { "model": "intfloat/multilingual-e5-small" },
+  "tools": { "prefix": "food" } }

@@ -1,7 +1,9 @@
 // Same text, two engines: the ANE sidecar (int8 Core ML) vs transformers.js on CPU (q8 ONNX).
 // The question that matters: does a public user (CPU query) get the same answer from an ANE-built index?
 import { readFileSync } from 'node:fs';
-import { embedMany, cosine } from '../lib.mjs';
+import { AneEmbedder, CpuEmbedder, cosine } from '../core/embedders.mjs';
+const M = 'intfloat/multilingual-e5-small', E = { ane: new AneEmbedder(M), cpu: new CpuEmbedder(M) };
+const embedMany = async (texts, kind, eng) => ({ vectors: await E[eng].embed(texts, kind) });
 const docs = JSON.parse(readFileSync('docs/docs.json')); const Q = JSON.parse(readFileSync('queries.json'));
 const dt = docs.map(d => d.text), qt = Q.map(x => x.q);
 const time = async f => { const t = Date.now(); const r = await f(); return [r.vectors, Date.now() - t]; };

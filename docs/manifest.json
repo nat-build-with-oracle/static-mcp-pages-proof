@@ -1,0 +1,29 @@
+{
+ "name": "static-docs",
+ "title": "the static MCP docs",
+ "instructions": "Docs about this static MCP: what MCP is, GitHub Pages, prebuilt vectors, limits. Search first, then get_doc for full text.",
+ "embed": {
+  "model": "intfloat/multilingual-e5-small"
+ },
+ "tools": {
+  "prefix": "docs",
+  "list": {
+   "name": "list_docs",
+   "description": "List all docs (id and title)."
+  },
+  "search": {
+   "name": "search_docs",
+   "description": "Semantic search over the docs (multilingual, Thai OK) using prebuilt vectors."
+  },
+  "get": {
+   "name": "get_doc",
+   "description": "Read one doc by id."
+  }
+ },
+ "count": 8,
+ "built": "2026-11-30T05:05:11.642Z",
+ "data": {
+  "docs": "docs.json",
+  "vectors": "vectors.json"
+ }
+}

@@ -1,28 +1,47 @@
 # static-mcp-pages-proof
 
-A basic MCP whose data lives on public GitHub Pages, with **real semantic search** over **prebuilt vectors**.
+A generic MCP whose data lives on public GitHub Pages, with **real semantic search** over **prebuilt vectors**. One body, many souls.
 
-## How it works
-- `content/*.md` are the docs. `npm run build` embeds every doc once and writes `docs/docs.json` and `docs/vectors.json`. GitHub Pages serves `docs/`, public, no key.
-- Model: `intfloat/multilingual-e5-small` (384-d, multilingual, Thai OK), mean pooling, `query:` / `passage:` prefixes.
-- `mcp.mjs` is a small stdio MCP server. It fetches the two JSON files over GET, embeds **only the question**, and ranks by cosine. Tools: `list_docs`, `search_docs`, `get_doc`.
-- Two engines, same model, same vectors:
-  - `ane`: the Apple Neural Engine sidecar (int8 Core ML) at `STATIC_MCP_EMBED_URL` (default `http://127.0.0.1:18492`), used when it answers;
-  - `cpu`: transformers.js on any machine (downloads the model once, ~118 MB, then cached).
-  - Force one with `STATIC_MCP_ENGINE=ane|cpu`.
-- Pages cannot accept POST, so it cannot be an HTTP MCP by itself. The client runs `mcp.mjs`.
+## How it works: one body, many souls
+- **Body** = `mcp.mjs` + `core/`. Generic. Knows nothing about any dataset.
+- **Soul** = a `manifest.json` (name, title, tool names, embedding model) plus the `docs.json` and `vectors.json` it points to. It lives on any static host.
+- Same body, different soul, different MCP:
+  ```
+  claude mcp add static-docs -- node mcp.mjs https://nat-build-with-oracle.github.io/static-mcp-pages-proof/manifest.json
+  claude mcp add thai-food   -- node mcp.mjs https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/manifest.json
+  ```
+  The first gives `list_docs / search_docs / get_doc`. The second gives `food_list / food_search / food_get`. The code is the same.
+
+Two interfaces, swapped at run time:
+
+| Interface | Methods | Implementations |
+|---|---|---|
+| **Source** (`core/sources.mjs`) | `manifest()`, `docs()`, `vectors()` | `HttpSource` (Pages, any static URL) · `FileSource` (a folder, no network) |
+| **Embedder** (`core/embedders.mjs`) | `available()`, `embed(texts, kind)` | `AneEmbedder` (Apple Neural Engine sidecar) · `CpuEmbedder` (transformers.js, any machine) |
+
+`openSource()` picks the Source from the address (`https://` or a path). `pickEmbedder(model)` picks the first engine that can run the soul's model (`STATIC_MCP_ENGINE=ane|cpu` forces one). `core/server.mjs` only talks to the two interfaces.
+
+## Make a new soul
+```
+souls/<name>/soul.json        {"name", "title", "instructions", "embed": {"model"}, "tools": {"prefix"}}
+souls/<name>/content/*.md     one file per item; first line "# Title"
+node build.mjs souls/<name> docs/<name>     # writes manifest.json, docs.json, vectors.json
+git push                                     # Pages serves it; done
+```
+Tool names default to `<prefix>_list / _search / _get`. Override per tool with `"tools": {"search": {"name", "description"}}` (the `docs` soul does this).
 
 ## Use
 ```
 npm install
-claude mcp add static-docs -- node /path/to/mcp.mjs
-node test.mjs                 # real JSON-RPC against the live site
-./demo.sh                     # the same tools through the MCP Inspector CLI
+npm run build                 # both souls
+node test.mjs                 # real JSON-RPC, both souls, live Pages
+./demo.sh                     # Inspector CLI walkthrough
 node proof/parity.mjs         # ANE vs CPU on the same text
-node proof/compare.mjs        # old trigram vs semantic on paraphrase + Thai questions
+node proof/compare.mjs        # old trigram vs semantic
 ```
 
-## Proof (2026-11-30, m5)
+## Proof (2026-11-30)
+- v0.3 generic: two souls through one body, `node test.mjs`: 16 checks ALL PASS (Thai and English questions, both souls); FileSource read a soul from disk with no network.
 - Build on ANE: 8 docs, 384 dims, 65 ms.
 - **ANE vs CPU, same text:** cosine min 0.9955, mean 0.9965 (16 texts). A CPU query against the ANE-built index (the public user's case) got 7/8 top-1 right.
 - **Trigram vs semantic**, 8 questions that share few or no words with the answer (`queries.json`): trigram 3/8, semantic 6/8.

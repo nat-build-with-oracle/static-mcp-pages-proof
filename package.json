@@ -1,8 +1,13 @@
 {
   "name": "static-mcp-pages-proof",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "private": true,
-  "scripts": { "build": "node build.mjs", "test": "node test.mjs" },
-  "dependencies": { "@huggingface/transformers": "^3.7.0" }
+  "scripts": {
+    "build": "node build.mjs souls/docs docs && node build.mjs souls/thai-food docs/thai-food",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.7.0"
+  }
 }
