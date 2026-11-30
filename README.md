@@ -81,6 +81,26 @@ node proof/compare.mjs        # old trigram vs semantic
 - MCP test (`node test.mjs`): initialize, tools/list, list_docs, search_docs (incl. a Thai paraphrase with no shared words -> `cat-care`), get_doc, error path: ALL PASS.
 - v0.1 (trigram) was also called by Claude Code (`claude -p --mcp-config`) and the MCP Inspector CLI.
 
+## v0.6: compatible with the official MCP SDK v2, still no backend
+Two entry points, same souls, same static files on Pages, same tests:
+
+| | `mcp.mjs --host` (hand-written, no SDK) | `mcp-sdk.mjs` (official `@modelcontextprotocol/server` 2.4) |
+|---|---|---|
+| Era handling | own dual-era code (`core/server.mjs`) | `serveStdio(factory)`: SDK picks the era, pins one instance per connection |
+| `server/discover`, `resultType`, `ttlMs`, errors | hand-built | SDK |
+| `list_changed` | one per change | one per `registerTool` (3 per soul load) |
+| Skills | own `skills/list`, `skills/get` | `SkillsExtension` with a `SkillSource` that serves the fetched `SKILL.md` files |
+| Elicitation | hand-rolled MRTR + HMAC state | `inputRequired.elicit` + `createRequestStateCodec` |
+| Tasks (`soul_verify` as a task) | yes | **no**: SDK 2.4 has no high-level Tasks API (task wire types are `@deprecated`); `soul_verify` runs as a normal call |
+| Error codes | `isError` results | spec codes: `-32602` bad `requestState`, `-32021` client lacks elicitation |
+| Dependencies | transformers.js | + `@modelcontextprotocol/server`, `zod` |
+
+```
+claude mcp add souls -- node /path/to/mcp-sdk.mjs      # the SDK build, catalog from Pages
+npm run test:sdk                                        # test-modern + test-host against it
+```
+Proof (2026-11-30): `test-modern` and `test-host` ALL PASS on **both** entry points (the SDK one skips Tasks); `inspector --verify` verified the 3 skills on the SDK build; Claude Code (`-p`) loaded `thai-food`, called `food_search` (`0.875 mango-sticky-rice`), and the unlisted `soul_load` round-tripped through `inputRequired`.
+
 ## Verify the skills with the official Inspector
 ```
 npx @modelcontextprotocol/inspector --cli node mcp.mjs --host --method skills/list --verify --require-digests

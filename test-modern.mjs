@@ -4,11 +4,12 @@ import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 const CAT = process.argv[2] ?? 'https://nat-build-with-oracle.github.io/static-mcp-pages-proof/souls.json';
+const SDK = process.env.STATIC_MCP_ENTRY === 'mcp-sdk.mjs';   // the official-SDK entry point has no high-level Tasks API (SDK 2.4)
 const V = '2026-07-28';
 const META = (caps = {}) => ({ 'io.modelcontextprotocol/protocolVersion': V, 'io.modelcontextprotocol/clientInfo': { name: 'test-modern', version: '1' }, 'io.modelcontextprotocol/clientCapabilities': caps });
 
 function server() {
-  const p = spawn('node', ['mcp.mjs', '--host', CAT], { stdio: ['pipe', 'pipe', 'inherit'] });
+  const p = spawn('node', (process.env.STATIC_MCP_ENTRY ?? 'mcp.mjs') === 'mcp-sdk.mjs' ? ['mcp-sdk.mjs', CAT] : ['mcp.mjs', '--host', CAT], { stdio: ['pipe', 'pipe', 'inherit'] });
   let buf = '', id = 0; const wait = new Map(), notes = [];
   p.stdout.on('data', c => { buf += c; let i; while ((i = buf.indexOf('\n')) >= 0) { const m = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1);
     if (m.id !== undefined && wait.has(m.id)) { wait.get(m.id)(m); wait.delete(m.id); } else notes.push(m); } });
@@ -25,10 +26,10 @@ console.log('catalog:', CAT);
 { const s = server();
   const d = await s.rpc('server/discover');
   assert.equal(d.result.resultType, 'complete'); assert.ok(d.result.supportedVersions.includes(V));
-  assert.deepEqual(Object.keys(d.result.capabilities.extensions).sort(), ['io.modelcontextprotocol/skills', 'io.modelcontextprotocol/tasks']);
+  assert.deepEqual(Object.keys(d.result.capabilities.extensions).sort(), SDK ? ['io.modelcontextprotocol/skills'] : ['io.modelcontextprotocol/skills', 'io.modelcontextprotocol/tasks']);
   assert.ok(d.result.capabilities.resources && typeof d.result.ttlMs === 'number' && d.result.cacheScope);
   assert.equal(d.result._meta['io.modelcontextprotocol/serverInfo'].name, 'soul-host');
-  ok(`server/discover: versions ${d.result.supportedVersions.join(', ')}; extensions skills + tasks; resultType complete, ttlMs ${d.result.ttlMs}`);
+  ok(`server/discover: versions ${d.result.supportedVersions.join(', ')}; extensions ${Object.keys(d.result.capabilities.extensions).map(k => k.split('/')[1]).join(' + ')}; resultType complete, ttlMs ${d.result.ttlMs}`);
   const bad = await s.raw('tools/list', { _meta: { ...META(), 'io.modelcontextprotocol/protocolVersion': '1900-01-01' } });
   assert.equal(bad.error.code, -32022); assert.deepEqual(bad.error.data.requested, '1900-01-01'); ok('unknown protocol version -> -32022 UnsupportedProtocolVersion with the supported list');
   s.kill(); }
@@ -67,7 +68,7 @@ console.log('catalog:', CAT);
   s.kill(); }
 
 // 4. Tasks
-{ const s = server(); const T = { extensions: { 'io.modelcontextprotocol/tasks': {} } };
+if (!SDK) { const s = server(); const T = { extensions: { 'io.modelcontextprotocol/tasks': {} } };
   const c = await s.rpc('tools/call', { name: 'soul_verify', arguments: { soul: 'thai-food' } }, T);
   assert.equal(c.result.resultType, 'task'); assert.equal(c.result.status, 'working'); assert.ok(c.result.pollIntervalMs > 0);
   ok(`tools/call soul_verify with tasks capability -> resultType task, taskId ${c.result.taskId.slice(0, 8)}, poll ${c.result.pollIntervalMs} ms`);
@@ -90,12 +91,12 @@ console.log('catalog:', CAT);
   assert.equal(req.method, 'elicitation/create'); assert.equal(req.params.mode, 'form'); assert.ok(a.result.requestState);
   ok('soul_load of an unlisted URL -> input_required, inputRequests.confirm_unlisted = elicitation/create (form), requestState signed');
   const tamper = await s.rpc('tools/call', { name: 'soul_load', arguments: { soul: unlisted }, inputResponses: { confirm_unlisted: { action: 'accept', content: { load: true } } }, requestState: a.result.requestState.slice(0, -2) + 'xx' }, E);
-  assert.equal(tamper.result.isError, true); ok('retry with a tampered requestState -> refused (HMAC)');
+  assert.ok(tamper.result?.isError === true || tamper.error); assert.doesNotMatch(JSON.stringify(tamper), /loaded thai-food/); ok(`retry with a tampered requestState -> refused (${tamper.error ? 'JSON-RPC ' + tamper.error.code : 'isError result'})`);
   const no = await s.rpc('tools/call', { name: 'soul_load', arguments: { soul: unlisted }, inputResponses: { confirm_unlisted: { action: 'decline' } }, requestState: a.result.requestState }, E);
   assert.match(text(no), /not loaded/); ok('retry with decline -> not loaded');
   const yes = await s.rpc('tools/call', { name: 'soul_load', arguments: { soul: unlisted }, inputResponses: { confirm_unlisted: { action: 'accept', content: { load: true } } }, requestState: a.result.requestState }, E);
   assert.match(text(yes), /loaded thai-food/); ok('retry with accept + load:true -> loaded');
   const nocap = await s.rpc('tools/call', { name: 'soul_load', arguments: { soul: unlisted } });
-  assert.equal(nocap.result.isError, true); ok('client without elicitation -> refused, never loaded silently');
+  assert.ok(nocap.result?.isError === true || nocap.error, 'refused'); assert.doesNotMatch(JSON.stringify(nocap), /loaded thai-food/); ok(`client without elicitation -> refused (${nocap.error ? 'JSON-RPC ' + nocap.error.code : 'isError result'}), never loaded silently`);
   s.kill(); }
 console.log('\nALL PASS');
