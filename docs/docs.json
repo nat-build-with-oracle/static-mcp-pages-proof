@@ -1,0 +1,27 @@
+[
+ {
+  "id": "github-pages",
+  "title": "GitHub Pages",
+  "text": "# GitHub Pages\nGitHub Pages hosts static files for free from a repository. It answers GET requests only, so it cannot run a server or accept POST requests. Public repositories on the free plan can publish a Pages site."
+ },
+ {
+  "id": "limits",
+  "title": "Honest limits",
+  "text": "# Honest limits\nThe vectors in this proof are hashed character trigrams, so they match similar spelling, not deep meaning. A real embedding model would find paraphrases. Pages cannot speak MCP over HTTP itself, so the client runs the small server."
+ },
+ {
+  "id": "prebuilt-vectors",
+  "title": "Prebuilt vectors",
+  "text": "# Prebuilt vectors\nA prebuilt vector index is computed once at build time and committed as a file. At search time only the question is turned into a vector and compared with the stored ones by cosine similarity. No database or embedding server is needed to read the index."
+ },
+ {
+  "id": "static-mcp",
+  "title": "Static MCP",
+  "text": "# Static MCP\nA static MCP keeps all data on a static host such as GitHub Pages. A tiny stdio MCP server fetches the public JSON files over GET and answers search, list and read tools locally. Anyone can read the data without a key, and the host needs no backend."
+ },
+ {
+  "id": "what-is-mcp",
+  "title": "What is MCP",
+  "text": "# What is MCP\nMCP, the Model Context Protocol, lets an AI client call tools and read data from a server. A client sends JSON-RPC messages such as initialize, tools/list and tools/call. Servers run over stdio or over HTTP."
+ }
+]
