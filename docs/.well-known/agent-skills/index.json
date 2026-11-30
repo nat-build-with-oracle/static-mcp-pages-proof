@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "soul-host",
+      "type": "skill-md",
+      "description": "How to use the souls MCP - list datasets with soul_catalog, load one with soul_load, then search it with the tools it adds; verify an index with soul_verify.",
+      "url": "https://nat-build-with-oracle.github.io/static-mcp-pages-proof/.well-known/agent-skills/soul-host/SKILL.md",
+      "digest": "sha256:ccbdb560d79fca932b67063549f46b2ec9bd97fa98f5fdf20cb7bdd9c4cd82c4"
+    },
+    {
+      "name": "static-docs",
+      "type": "skill-md",
+      "description": "Answer questions about how this static MCP works (GitHub Pages, prebuilt vectors, limits) from the static-docs soul, citing the doc it came from.",
+      "url": "https://nat-build-with-oracle.github.io/static-mcp-pages-proof/.well-known/agent-skills/static-docs/SKILL.md",
+      "digest": "sha256:ee90d9910e947fdba83bc8fe0609f3194edf5f9f831e5c43d71baa31ac6479ee"
+    },
+    {
+      "name": "thai-food",
+      "type": "skill-md",
+      "description": "Answer Thai home-cooking questions from the thai-food soul - load it, search by taste or ingredient, then quote the dish note.",
+      "url": "https://nat-build-with-oracle.github.io/static-mcp-pages-proof/.well-known/agent-skills/thai-food/SKILL.md",
+      "digest": "sha256:b0431bbd38f697ec332f96224892a414471c80c4e693f34d35a19c6c1106446a"
+    }
+  ]
+}

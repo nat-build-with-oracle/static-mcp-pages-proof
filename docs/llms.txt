@@ -1,0 +1,24 @@
+# Static MCP on GitHub Pages
+
+> Souls (datasets) with prebuilt multilingual vectors, published as static files. An MCP server that searches them runs on your machine (stdio); this site never runs code and answers GET only.
+
+## Read without MCP (plain GET)
+
+- [the static MCP docs](https://nat-build-with-oracle.github.io/static-mcp-pages-proof/llms.txt): 8 items, raw markdown under https://nat-build-with-oracle.github.io/static-mcp-pages-proof/md/
+- [Thai home cooking notes](https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/llms.txt): 6 items, raw markdown under https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/md/
+- [llms-full.txt](https://nat-build-with-oracle.github.io/static-mcp-pages-proof/llms-full.txt): every item of every soul in one file
+
+## Skills (GET discovery)
+
+- [agent-skills index](https://nat-build-with-oracle.github.io/static-mcp-pages-proof/.well-known/agent-skills/index.json): soul-host, static-docs, thai-food, each with a sha256 digest
+
+## MCP (run locally)
+
+- [server-card.json](https://nat-build-with-oracle.github.io/static-mcp-pages-proof/server-card.json): MCP Server Card (identity only; no remote endpoint)
+- [souls.json](https://nat-build-with-oracle.github.io/static-mcp-pages-proof/souls.json): the catalog the host loads
+- [Source and README](https://github.com/nat-build-with-oracle/static-mcp-pages-proof): `node mcp-sdk.mjs` (official SDK v2) or `node mcp.mjs --host`
+
+## Limits
+
+- POST returns 405: this is not a remote MCP server, so claude.ai custom connectors and Codex cloud cannot connect to it as one.
+- Searching by meaning needs the query embedded (multilingual-e5-small), which a static file cannot do; use the local MCP, or read llms-full.txt and search it yourself.

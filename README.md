@@ -35,6 +35,21 @@ claude mcp add souls -- node /path/to/mcp.mjs --host            # catalog: souls
 
 The host declares `capabilities.tools.listChanged: true`. `node mcp.mjs --host <catalog> thai-food` preloads souls at start. `core/soul.mjs` turns a Source into tools; `core/server.mjs` serves a live tool table; `core/host.mjs` is the higher-order part.
 
+## v0.7: the GET-only layer (no MCP client, no server)
+Pages answers GET only, so it cannot be a remote MCP server (POST returns 405). What GET *can* serve, built by `static-layer.mjs`:
+
+| File | What it is |
+|---|---|
+| `llms.txt`, `<soul>/llms.txt` | what is here, with links (the llms.txt convention) |
+| `llms-full.txt` | the text of every item of every soul in one file, so an agent can read it with one fetch |
+| `<soul>/md/<id>.md` | the raw markdown of each item |
+| `server-card.json` | an MCP Server Card ([SEP-2127](https://modelcontextprotocol.io/seps/2127-mcp-server-cards.md), Final): identity + repo, **no `remotes`**, because a card describes remote endpoints and we have none |
+| `.well-known/agent-skills/index.json` + `<name>/SKILL.md` | skills discovery (Cloudflare draft 0.2.0): name, type `skill-md`, description, url, `sha256:` digest |
+
+`node test-static.mjs` checks all of it with plain GET: every link answers 200, every skill digest matches the bytes served, the card validates against the official schema (`proof/server-card.schema.json`), and POST still returns 405 (live only).
+What GET cannot do: embed a query, so semantic search still needs the local MCP; and claude.ai / Codex cloud connectors need an endpoint that accepts POST.
+Caveats: the Server Card location is not fixed yet (the spec recommends `<endpoint>/server-card`; with no endpoint we publish `/server-card.json`); the agent-skills index is a draft.
+
 ## v0.5: the 2026-07-28 spec (skills, tasks, elicitation)
 The server is **dual-era**: an old client that sends `initialize` gets 2025-11-25 behaviour; a client that sends per-request `_meta` (`io.modelcontextprotocol/protocolVersion: 2026-07-28`) gets the stateless protocol.
 

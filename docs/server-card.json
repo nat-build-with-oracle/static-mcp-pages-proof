@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.nat-build-with-oracle/static-mcp-pages-proof",
+  "title": "Static MCP on GitHub Pages",
+  "description": "Semantic search over souls (datasets) published as static files; the MCP server runs locally.",
+  "version": "0.7.0",
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/nat-build-with-oracle/static-mcp-pages-proof"
+  },
+  "websiteUrl": "https://nat-build-with-oracle.github.io/static-mcp-pages-proof/",
+  "_meta": {
+    "io.github.nat-build-with-oracle/static-mcp-pages-proof": {
+      "remotes": "none: this host answers GET only (POST returns 405), so there is no remote MCP endpoint",
+      "run": "node mcp-sdk.mjs   # or: node mcp.mjs --host ; stdio, from https://github.com/nat-build-with-oracle/static-mcp-pages-proof",
+      "souls": "https://nat-build-with-oracle.github.io/static-mcp-pages-proof/souls.json",
+      "skills": "https://nat-build-with-oracle.github.io/static-mcp-pages-proof/.well-known/agent-skills/index.json",
+      "llms": "https://nat-build-with-oracle.github.io/static-mcp-pages-proof/llms.txt"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+# the static MCP docs  (https://nat-build-with-oracle.github.io/static-mcp-pages-proof/llms.txt)
+
+# Caring for a cat
+Cats need fresh water every day, a clean litter box and regular play. Brush long-haired cats a few times a week and take them to a vet once a year.
+
+<!-- https://nat-build-with-oracle.github.io/static-mcp-pages-proof/md/cat-care.md -->
+
+# GitHub Pages
+GitHub Pages hosts static files for free from a repository. It answers GET requests only, so it cannot run a server or accept POST requests. Public repositories on the free plan can publish a Pages site.
+
+<!-- https://nat-build-with-oracle.github.io/static-mcp-pages-proof/md/github-pages.md -->
+
+# Honest limits
+The vectors come from a small model, multilingual-e5-small with 384 dimensions. Short or vague questions get scores very close together, so the top answer can be wrong. A bigger model would separate them better but means a bigger download for every user. Pages cannot speak MCP over HTTP itself, so the client runs the small server.
+
+<!-- https://nat-build-with-oracle.github.io/static-mcp-pages-proof/md/limits.md -->
+
+# Prebuilt vectors
+A prebuilt vector index is computed once at build time and committed as a file. At search time only the question is turned into a vector and compared with the stored ones by cosine similarity. No database or embedding server is needed to read the index.
+
+<!-- https://nat-build-with-oracle.github.io/static-mcp-pages-proof/md/prebuilt-vectors.md -->
+
+# Rainy season in Thailand
+The rainy season in Thailand usually runs from May to October. Afternoon storms are common, roads can flood, and an umbrella is worth carrying every day.
+
+<!-- https://nat-build-with-oracle.github.io/static-mcp-pages-proof/md/rainy-season.md -->
+
+# Cooking jasmine rice
+Rinse the rice two or three times until the water runs almost clear. Use about one and a quarter cups of water per cup of rice, simmer covered for fifteen minutes, then rest it for ten.
+
+<!-- https://nat-build-with-oracle.github.io/static-mcp-pages-proof/md/rice-cooking.md -->
+
+# Static MCP
+A static MCP keeps all data on a static host such as GitHub Pages. A tiny stdio MCP server fetches the public JSON files over GET and answers search, list and read tools locally. Anyone can read the data without a key, and the host needs no backend.
+
+<!-- https://nat-build-with-oracle.github.io/static-mcp-pages-proof/md/static-mcp.md -->
+
+# What is MCP
+MCP, the Model Context Protocol, lets an AI client call tools and read data from a server. A client sends JSON-RPC messages such as initialize, tools/list and tools/call. Servers run over stdio or over HTTP.
+
+<!-- https://nat-build-with-oracle.github.io/static-mcp-pages-proof/md/what-is-mcp.md -->
+
+---
+
+# Thai home cooking notes  (https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/llms.txt)
+
+# แกงเขียวหวานไก่
+ผัดพริกแกงเขียวหวานกับหัวกะทิจนแตกมัน ใส่ไก่ แล้วเติมหางกะทิ ใส่มะเขือเปราะ ใบโหระพา พริกชี้ฟ้า ปรุงด้วยน้ำปลาและน้ำตาลปี๊บนิดหน่อย กินกับข้าวสวยหรือขนมจีน
+
+<!-- https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/md/green-curry.md -->
+
+# ข้าวมันไก่
+ต้มไก่ทั้งตัวกับขิงและกระเทียม เอาน้ำต้มไก่ไปหุงข้าวกับมันไก่ เสิร์ฟกับน้ำจิ้มเต้าเจี้ยว ขิง พริก และน้ำซุปร้อน ๆ
+
+<!-- https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/md/khao-man-gai.md -->
+
+# ข้าวเหนียวมะม่วง
+นึ่งข้าวเหนียวที่แช่น้ำไว้ข้ามคืน มูนกับกะทิ น้ำตาล เกลือ เสิร์ฟกับมะม่วงน้ำดอกไม้สุก ราดหัวกะทิ โรยถั่วทองคั่ว เป็นของหวานหน้าร้อน
+
+<!-- https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/md/mango-sticky-rice.md -->
+
+# ผัดกะเพราหมูสับ
+ผัดกระเทียมกับพริกให้หอม ใส่หมูสับ ปรุงด้วยซีอิ๊วขาว ซอสหอยนางรม น้ำปลา น้ำตาลนิดหน่อย ใส่ใบกะเพราตอนท้าย กินกับข้าวสวยและไข่ดาว เป็นอาหารจานเดียวที่ทำเร็ว
+
+<!-- https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/md/pad-krapow.md -->
+
+# ส้มตำไทย
+โขลกกระเทียม พริก ถั่วฝักยาว มะเขือเทศ ใส่มะละกอสับ ปรุงด้วยน้ำปลา น้ำมะนาว น้ำตาลปี๊บ โรยถั่วลิสงและกุ้งแห้ง ไม่ต้องใช้ไฟ ทำเสร็จในสิบนาที
+
+<!-- https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/md/som-tum.md -->
+
+# ต้มยำกุ้ง
+ต้มน้ำกับตะไคร้ ข่า ใบมะกรูด ใส่กุ้งตอนท้ายพอสุก ปรุงด้วยน้ำปลา น้ำมะนาว พริก ถ้าชอบแบบน้ำข้นให้ใส่นมข้นจืดหรือน้ำพริกเผา รสเปรี้ยวเผ็ดนำ
+
+<!-- https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/md/tom-yum.md -->

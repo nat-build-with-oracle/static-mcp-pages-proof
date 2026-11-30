@@ -1,0 +1,18 @@
+# Thai home cooking notes
+
+> Short Thai notes on home dishes. Ask in Thai or English. Search first, then food_get for the full note.
+
+## Items
+
+- [แกงเขียวหวานไก่](https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/md/green-curry.md): ผัดพริกแกงเขียวหวานกับหัวกะทิจนแตกมัน ใส่ไก่ แล้วเติมหางกะทิ ใส่มะเขือเปราะ ใบโหระพา พริกชี้ฟ้า ปรุงด้วยน้ำปลา
+- [ข้าวมันไก่](https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/md/khao-man-gai.md): ต้มไก่ทั้งตัวกับขิงและกระเทียม เอาน้ำต้มไก่ไปหุงข้าวกับมันไก่ เสิร์ฟกับน้ำจิ้มเต้าเจี้ยว ขิง พริก และน้ำซุปร้อ
+- [ข้าวเหนียวมะม่วง](https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/md/mango-sticky-rice.md): นึ่งข้าวเหนียวที่แช่น้ำไว้ข้ามคืน มูนกับกะทิ น้ำตาล เกลือ เสิร์ฟกับมะม่วงน้ำดอกไม้สุก ราดหัวกะทิ โรยถั่วทองคั่
+- [ผัดกะเพราหมูสับ](https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/md/pad-krapow.md): ผัดกระเทียมกับพริกให้หอม ใส่หมูสับ ปรุงด้วยซีอิ๊วขาว ซอสหอยนางรม น้ำปลา น้ำตาลนิดหน่อย ใส่ใบกะเพราตอนท้าย กินก
+- [ส้มตำไทย](https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/md/som-tum.md): โขลกกระเทียม พริก ถั่วฝักยาว มะเขือเทศ ใส่มะละกอสับ ปรุงด้วยน้ำปลา น้ำมะนาว น้ำตาลปี๊บ โรยถั่วลิสงและกุ้งแห้ง
+- [ต้มยำกุ้ง](https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/md/tom-yum.md): ต้มน้ำกับตะไคร้ ข่า ใบมะกรูด ใส่กุ้งตอนท้ายพอสุก ปรุงด้วยน้ำปลา น้ำมะนาว พริก ถ้าชอบแบบน้ำข้นให้ใส่นมข้นจืดหรื
+
+## Data
+
+- [manifest.json](https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/manifest.json): the soul manifest
+- [docs.json](https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/docs.json): all items as JSON
+- [vectors.json](https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/vectors.json): prebuilt vectors (intfloat/multilingual-e5-small)
