@@ -36,6 +36,7 @@ claude mcp add souls -- node /path/to/mcp.mjs --host            # catalog: souls
 The host declares `capabilities.tools.listChanged: true`. `node mcp.mjs --host <catalog> thai-food` preloads souls at start. `core/soul.mjs` turns a Source into tools; `core/server.mjs` serves a live tool table; `core/host.mjs` is the higher-order part.
 
 ## Make a new soul
+Shortcut in this repo: `/new-soul <name>` (`.claude/skills/new-soul`). By hand:
 ```
 souls/<name>/soul.json        {"name", "title", "instructions", "embed": {"model"}, "tools": {"prefix"}}
 souls/<name>/content/*.md     one file per item; first line "# Title"
@@ -57,6 +58,7 @@ node proof/compare.mjs        # old trigram vs semantic
 ```
 
 ## Proof (2026-11-30)
+- v0.4 host, live Pages: `node test-host.mjs` ALL PASS (load, list_changed, use, second soul, unload, errors). **Claude Code follows `list_changed`**: a `claude -p --mcp-config` run started with only the 4 `soul_*` tools; after `soul_load thai-food` it found and called `mcp__souls__food_search` in the same run (`0.889 tom-yum: ต้มยำกุ้ง`).
 - v0.3 generic: two souls through one body, `node test.mjs`: 16 checks ALL PASS (Thai and English questions, both souls); FileSource read a soul from disk with no network.
 - Build on ANE: 8 docs, 384 dims, 65 ms.
 - **ANE vs CPU, same text:** cosine min 0.9955, mean 0.9965 (16 texts). A CPU query against the ANE-built index (the public user's case) got 7/8 top-1 right.
