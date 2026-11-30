@@ -11,6 +11,8 @@ A basic MCP whose data lives on public GitHub Pages. Proof that "static MCP" wor
 ```
 claude mcp add static-docs -- node /path/to/mcp.mjs
 node test.mjs   # runs the real protocol against the live site
+./demo.sh       # same tools through the official MCP Inspector CLI
+npx @modelcontextprotocol/inspector node mcp.mjs   # Inspector web UI
 ```
 
 ## Limits
