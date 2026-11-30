@@ -20,4 +20,4 @@ Vectors are hashed character trigrams: they match spelling, not meaning. Swap `e
 - Live site: https://nat-build-with-oracle.github.io/static-mcp-pages-proof/ (HTTP 200, public, no key).
 - `node test.mjs` against the live Pages URL: initialize, tools/list, list_docs (5), search_docs, get_doc, error path: ALL PASS.
 - Independent client: `npx @modelcontextprotocol/inspector --cli node mcp.mjs --method tools/list` listed the 3 tools; `tools/call search_docs` returned ranked hits.
-- Not tested: a Claude Code session calling it (the nested `claude -p` was not logged in).
+- Claude Code as the client: `claude -p --mcp-config mcp.json` (Sonnet) called `search_docs` then `get_doc` on its own and quoted the github-pages doc: "It answers GET requests only, so it cannot run a server or accept POST requests."
