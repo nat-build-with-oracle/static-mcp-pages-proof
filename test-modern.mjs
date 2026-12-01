@@ -56,7 +56,7 @@ console.log('catalog:', CAT);
 // 3. Skills over MCP
 { const s = server();
   const l = await s.rpc('skills/list');
-  const names = l.result.skills.map(k => k.frontmatter.name); assert.deepEqual(names, ['soul-host', 'static-docs', 'thai-food']);
+  const names = l.result.skills.map(k => k.frontmatter.name); assert.deepEqual(names, ['soul-host', 'home-solar', 'static-docs', 'thai-food']);
   for (const k of l.result.skills) {
     assert.equal(k.uri, `skill://${k.frontmatter.name}/SKILL.md`);
     const rd = await s.rpc('resources/read', { uri: k.uri }); const body = rd.result.contents[0].text;

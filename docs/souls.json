@@ -1,6 +1,12 @@
 {
  "souls": [
   {
+   "name": "home-solar",
+   "title": "One house's rooftop solar, anonymized",
+   "count": 35,
+   "manifest": "home-solar/manifest.json"
+  },
+  {
    "name": "static-docs",
    "title": "the static MCP docs",
    "count": 8,

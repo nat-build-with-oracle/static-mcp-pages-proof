@@ -2,6 +2,13 @@
   "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
   "skills": [
     {
+      "name": "home-solar",
+      "type": "skill-md",
+      "description": "Answer questions about one anonymized house's rooftop solar and battery what-ifs from the home-solar soul - load it, search by month or question, then quote the note's kWh numbers.",
+      "url": "https://nat-build-with-oracle.github.io/static-mcp-pages-proof/.well-known/agent-skills/home-solar/SKILL.md",
+      "digest": "sha256:32cf423c1beab5c8bc9b70ef90635e26b6236cf496be0d995234c5b0846e8ca6"
+    },
+    {
       "name": "soul-host",
       "type": "skill-md",
       "description": "How to use the souls MCP - list datasets with soul_catalog, load one with soul_load, then search it with the tools it adds; verify an index with soul_verify.",

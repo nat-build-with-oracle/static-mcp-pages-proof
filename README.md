@@ -9,6 +9,7 @@ A generic MCP whose data lives on public GitHub Pages, with **real semantic sear
   ```
   claude mcp add static-docs -- node mcp.mjs https://nat-build-with-oracle.github.io/static-mcp-pages-proof/manifest.json
   claude mcp add thai-food   -- node mcp.mjs https://nat-build-with-oracle.github.io/static-mcp-pages-proof/thai-food/manifest.json
+  claude mcp add home-solar  -- node mcp.mjs https://nat-build-with-oracle.github.io/static-mcp-pages-proof/home-solar/manifest.json
   ```
   The first gives `list_docs / search_docs / get_doc`. The second gives `food_list / food_search / food_get`. The code is the same.
 
@@ -142,3 +143,16 @@ So the GET-only layer works from both products, and neither can use Pages as a r
 ## Limits
 - e5-small is small: 6/8 on this set. A bigger model (e5-large, EmbeddingGemma) means a bigger download for public users.
 - 8 docs. At thousands of docs `vectors.json` gets big; store int8 or split it.
+
+## Soul: home-solar (real data, anonymized)
+
+`souls/home-solar` is one house's rooftop solar: 948 days of hourly solar and house use, with battery what-ifs.
+The notes are written by `souls/home-solar/make_content.py` from an already scrubbed export: no coordinates,
+place names or ids, and house use averaged per month. A leak sweep runs before publishing.
+
+- 35 notes: `overview`, `model`, `battery-decision` (0-3 packs of 16 kWh with 17 panels) and one `month-YYYY-MM` per month.
+  Each month note carries today's numbers and the 17-panel numbers with 0-3 packs.
+- Tools: `solar_list`, `solar_search`, `solar_get`. Energy units only, no money.
+- A named month: call `solar_get month-YYYY-MM`. The small e5 vectors blur month names: "April 2026" ranks May and March
+  as close as April. Questions about the decision, the model and the system rank the right note first.
+- Test: `node test-solar.mjs [catalog URL]` (load, 6 questions, 2 direct gets).
