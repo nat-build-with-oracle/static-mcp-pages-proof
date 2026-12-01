@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "node build.mjs souls/docs docs && node build.mjs souls/thai-food docs/thai-food && node build.mjs souls/home-solar docs/home-solar && node catalog.mjs docs && node static-layer.mjs docs",
+    "build": "node build.mjs souls/docs docs && node build.mjs souls/thai-food docs/thai-food && node catalog.mjs docs && node static-layer.mjs docs",
     "test": "node test.mjs",
     "test:sdk": "STATIC_MCP_ENTRY=mcp-sdk.mjs node test-modern.mjs && STATIC_MCP_ENTRY=mcp-sdk.mjs node test-host.mjs",
     "test:static": "node test-static.mjs"

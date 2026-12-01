@@ -27,7 +27,7 @@ ok('llms-full.txt contains the full text of all 14 items');
 // 3. skills discovery index: digests match the bytes served, names match folders
 const idx = JSON.parse((await get(BASE + '.well-known/agent-skills/index.json')).text);
 assert.equal(idx.$schema, 'https://schemas.agentskills.io/discovery/0.2.0/schema.json');
-assert.deepEqual(idx.skills.map(s => s.name), ['home-solar', 'soul-host', 'static-docs', 'thai-food']);
+assert.deepEqual(idx.skills.map(s => s.name), ['soul-host', 'static-docs', 'thai-food']);
 for (const s of idx.skills) {
   assert.deepEqual(Object.keys(s).sort(), ['description', 'digest', 'name', 'type', 'url']);
   const { r, text } = await get(rel(s.url)); assert.equal(r.status, 200);
